@@ -1,0 +1,18 @@
+---
+interface Props {
+  title: string;
+  names: string[];
+}
+const { title, names } = Astro.props;
+---
+
+<div>
+  <h2 class="text-center text-label font-medium tracking-normal text-muted">{title}</h2>
+  <ul class="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
+    {names.map((name) => (
+      <li class="flex min-h-21 items-center justify-center rounded-[0.875rem] bg-white px-2 text-center text-[1.1875rem] text-navy shadow-card xl:text-[1.25rem]">
+        {name}
+      </li>
+    ))}
+  </ul>
+</div>

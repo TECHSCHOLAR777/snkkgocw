@@ -1,0 +1,85 @@
+---
+import Base from '../layouts/Base.astro';
+import Button from '../components/Button.astro';
+import CheckList from '../components/CheckList.astro';
+import Closing from '../components/Closing.astro';
+import Hero from '../components/Hero.astro';
+import Photo from '../components/Photo.astro';
+import { pending, site } from '../lib/site';
+import houseDay from '../assets/photos/house-day.jpg';
+import houseEvening from '../assets/photos/house-evening.jpg';
+import villa from '../assets/photos/villa-night.jpg';
+import handover from '../assets/photos/handover.jpg';
+
+const sides = [
+  {
+    title: 'I want to buy',
+    text: 'Tell us four things and we can start looking.',
+    items: ['The area you like', 'Your budget', 'Flat, floor, house or plot', 'When you want to move'],
+    button: 'Message us to buy',
+    photo: houseEvening,
+    alt: 'Modern house lit up in the evening',
+    tone: 'bg-pale',
+  },
+  {
+    title: 'I want to sell',
+    text: 'Tell us four things and we can start finding buyers.',
+    items: ['Where the property is', 'Its size and age', 'The price you have in mind', 'The papers you have'],
+    button: 'Message us to sell',
+    photo: villa,
+    alt: 'Three-storey house with a pool at night',
+    tone: 'warm',
+  },
+];
+---
+
+<Base
+  title="Buy or sell property in Delhi NCR"
+  description="SNKK Associates helps families buy and sell homes and plots across Delhi NCR, with home loans arranged in the same group."
+>
+  <Hero
+    title="The right home in Delhi NCR, or the right buyer for yours"
+    text="SNKK Associates works with buyers and sellers across Delhi NCR, with home loans arranged in the same group."
+    photo={houseDay}
+    alt="Modern house with a green lawn under a blue sky"
+  />
+
+  <section class="wrap grid gap-6 py-12 lg:grid-cols-2 lg:py-24" aria-label="Buy or sell">
+    {sides.map((side) => (
+      <div class:list={['flex flex-col items-center gap-5 rounded-[2rem] p-5 pb-7 text-center lg:p-6 lg:pb-8', side.tone]}>
+        <div class="aspect-[596/300] w-full overflow-hidden rounded-[1.25rem]">
+          <Photo src={side.photo} alt={side.alt} sizes="(min-width: 1024px) 596px, 88vw" />
+        </div>
+        <h2 class="text-h2">{side.title}</h2>
+        <p>{side.text}</p>
+        <div class="w-full"><CheckList items={side.items} /></div>
+        <Button href={site.whatsappHref} tone="sun" icon="message" class="max-sm:w-full">{side.button}</Button>
+      </div>
+    ))}
+  </section>
+
+  <section class="wrap grid items-center gap-7 pb-12 lg:grid-cols-[640fr_600fr] lg:gap-18 lg:pb-24">
+    <div class="max-lg:order-last">
+      <h2 class="text-h2">Need a home loan as well?</h2>
+      <p class="mt-4 max-w-125 text-lead text-muted">Our loan team is part of the same group. Share your details once, and we work on the home and the loan together.</p>
+      <Button href="/loans/" tone="blue" class="mt-5 max-sm:w-full">See loans</Button>
+    </div>
+    <div class="aspect-[600/380] overflow-hidden rounded-[2rem] shadow-photo">
+      <Photo src={handover} alt="Two people shaking hands over a home insurance form" sizes="(min-width: 1024px) 600px, 92vw" />
+    </div>
+  </section>
+
+  <section class="wrap pb-12 lg:pb-24" aria-label="Registration">
+    <p class="flex min-h-22 items-center justify-center rounded-[1.25rem] bg-mist p-5 text-center text-small text-muted">
+      RERA agent registration number: {site.reraNumber || pending.toLowerCase()}
+    </p>
+  </section>
+
+  <Closing
+    style="framed"
+    title="Tell us the area and the budget"
+    text="We will tell you what is realistic and what to see first."
+    photo={villa}
+    alt="Three-storey house with a pool at night"
+  />
+</Base>

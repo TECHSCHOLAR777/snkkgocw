@@ -1,0 +1,16 @@
+# SAMPLE PHOTOS. These are stock pictures, not the real trophies.
+# Before launch: swap each photo and alt, and add a name and year to each entry.
+- { id: lic-01, from: LIC, wide: true, photo: ../assets/awards/goblets.jpg, alt: Two engraved metal goblets in a display case }
+- { id: lic-02, from: LIC, wide: true, photo: ../assets/awards/red-cup.jpg, alt: Trophy cup with ribbons on a red background }
+- { id: lic-03, from: LIC, home: 1, focus: top, photo: ../assets/awards/gold-cup.jpg, alt: Large gold trophy cup }
+- { id: lic-04, from: LIC, photo: ../assets/awards/bronze-star.jpg, alt: Star-shaped trophy on a wooden base }
+- { id: lic-05, from: LIC, photo: ../assets/awards/twin-stars.jpg, alt: Two gold star trophies }
+- { id: lic-06, from: LIC, photo: ../assets/awards/dark-star.jpg, alt: Tall star trophy on a dark background }
+- { id: lic-07, from: LIC, photo: ../assets/awards/ribbon-cup.jpg, alt: Gold trophy cup with ribbons outdoors }
+- { id: lic-08, from: LIC, photo: ../assets/awards/star-trophies.jpg, alt: Small gold star trophies on black bases }
+- { id: lic-09, from: LIC, photo: ../assets/awards/medal.jpg, alt: Trophy and medal with a blue ribbon }
+- { id: lic-10, from: LIC, photo: ../assets/awards/silver-cup.jpg, alt: Silver trophy cup in a glass case }
+- { id: lexus-01, from: Lexus, home: 2, focus: center 32%, photo: ../assets/awards/star-in-hand.jpg, alt: Hand holding a silver star trophy }
+- { id: lexus-02, from: Lexus, home: 3, focus: center 39%, photo: ../assets/awards/cup-in-hand.jpg, alt: Hand holding a gold trophy cup }
+- { id: lexus-03, from: Lexus, photo: ../assets/awards/silver-stars.jpg, alt: Silver star trophies }
+- { id: lexus-04, from: Lexus, photo: ../assets/awards/cups-medals.jpg, alt: Trophy cups and medals on a table }

@@ -1,0 +1,90 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import AwardCard from '../components/AwardCard.astro';
+import Closing from '../components/Closing.astro';
+import Photo from '../components/Photo.astro';
+import { pending } from '../lib/site';
+import plaque from '../assets/awards/plaque.jpg';
+import lexusCar from '../assets/photos/lexus-silver.jpg';
+
+const awards = await getCollection('awards');
+const lic = awards.filter(({ data }) => data.from === 'LIC');
+const lexus = awards.filter(({ data }) => data.from === 'Lexus');
+
+// SAMPLE: replace the photo and details with the real latest award before launch.
+const latest = {
+  name: 'Award name',
+  text: 'One or two lines about what the award was given for and the work behind it.',
+  photo: plaque,
+  alt: 'Blank wooden award plaque',
+  details: [
+    ['Given by', 'LIC or Lexus'],
+    ['Year', pending],
+    ['Place', pending],
+  ],
+};
+const grid = 'grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4';
+---
+
+<Base
+  title="Awards from LIC and Lexus"
+  description="Trophies and shields presented to Sunil Kumar Aggarwal, CEO of SNKK Group, by LIC and Lexus for life insurance, car finance and car insurance."
+>
+  <section class="bg-pale">
+    <div class="wrap flex flex-col gap-7 py-12 lg:gap-12 lg:pt-18 lg:pb-20">
+      <div class="mx-auto max-w-225 text-center">
+        <h1 class="text-h1">Recognised by LIC and Lexus</h1>
+        <p class="mx-auto mt-4 max-w-180 text-lead text-muted">Trophies and shields presented to our CEO, Sunil Kumar Aggarwal, for life insurance, car finance and car insurance.</p>
+      </div>
+      <article class="grid items-center gap-6 rounded-[2rem] bg-white p-4 pb-7 shadow-photo lg:grid-cols-[720fr_460fr] lg:gap-14 lg:p-5 lg:pr-14">
+        <div class="aspect-[720/460] overflow-hidden rounded-[0.875rem]">
+          <Photo src={latest.photo} alt={latest.alt} sizes="(min-width: 1024px) 720px, 88vw" eager />
+        </div>
+        <div>
+          <p class="text-label font-medium text-ember">Most recent award</p>
+          <h2 class="mt-3 text-h2">{latest.name}</h2>
+          <p class="mt-3 text-muted">{latest.text}</p>
+          <dl class="mt-6 flex flex-col gap-2.5">
+            {latest.details.map(([label, value]) => (
+              <div class="flex justify-between gap-4 rounded-xl bg-mist px-5 py-3.5">
+                <dt class="text-muted">{label}</dt>
+                <dd class="text-right">{value}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="wrap py-12 lg:py-24">
+    <div class="mb-7 text-center lg:mb-12">
+      <h2 class="text-h2">LIC awards</h2>
+      <p class="mt-3 text-muted">For his work in life insurance.</p>
+    </div>
+    <div class={grid}>
+      {lic.map((award) => (
+        <div class:list={[award.data.wide && 'lg:col-span-2']}><AwardCard award={award} /></div>
+      ))}
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="aspect-[350/200] overflow-hidden rounded-[2rem] shadow-photo lg:aspect-[1312/440]">
+      <Photo src={lexusCar} alt="Silver Lexus coupe beside a brick wall" sizes="(min-width: 1440px) 1312px, 92vw" class="size-full object-cover object-[center_62%] saturate-80" />
+    </div>
+  </div>
+
+  <section class="wrap py-12 lg:py-24">
+    <div class="mb-7 text-center lg:mb-12">
+      <h2 class="text-h2">Lexus awards</h2>
+      <p class="mt-3 text-muted">For arranging finance and insurance for Lexus buyers.</p>
+    </div>
+    <div class={grid}>
+      {lexus.map((award) => <AwardCard award={award} />)}
+    </div>
+  </section>
+
+  <Closing style="plain" title="Talk to an award-winning team" text="Your call reaches the SNKK team directly." />
+</Base>

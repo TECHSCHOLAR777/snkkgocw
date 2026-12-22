@@ -1,0 +1,12 @@
+name: Sunil Kumar Aggarwal
+role: CEO
+experience: 15 to 20 years of experience
+order: 2
+photo: ../../assets/people/sunil.png
+photoWidth: 1.188
+photoTop: 0.017
+# Career shown on Home. Replace these rows with the real history.
+career:
+  - { years: Years, company: '[Company or bank]', role: '[His role]' }
+  - { years: Years, company: '[Company or bank]', role: '[His role]' }
+  - { years: Years, company: '[Company or bank]', role: '[His role]' }

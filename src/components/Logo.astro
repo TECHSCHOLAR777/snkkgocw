@@ -1,0 +1,18 @@
+---
+import { Image } from 'astro:assets';
+import mark from '../assets/brand/logo.png';
+import markLight from '../assets/brand/logo-light.png';
+
+interface Props {
+  light?: boolean;
+}
+const { light = false } = Astro.props;
+---
+
+<span class="flex items-center gap-1.5 text-left min-[360px]:gap-3">
+  <Image src={light ? markLight : mark} alt="" width={61} densities={[1, 2, 3]} class="h-12 w-auto xl:h-14" loading="eager" />
+  <span class="flex flex-col whitespace-nowrap">
+    <span class:list={['font-semibold tracking-tight text-[1.5rem] leading-6 xl:text-[1.75rem] xl:leading-7', light ? 'text-white' : 'text-navy']}>SNKK</span>
+    <span class:list={['text-[0.75rem] leading-4 min-[360px]:text-[0.8125rem] xl:text-[0.9375rem] xl:leading-4.5', light ? 'text-white' : 'text-muted']}>Group of Companies</span>
+  </span>
+</span>

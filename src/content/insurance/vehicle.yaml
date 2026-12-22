@@ -1,0 +1,47 @@
+name: Vehicle insurance
+order: 1
+description: Third-party and comprehensive cover for cars, two-wheelers and commercial vehicles in Delhi NCR, with help on renewals and claims.
+hero:
+  title: The right cover for every car you own
+  text: From a family hatchback to a Lexus, one team handles your new policy, renewal, lapsed cover or claim.
+  photo: ../../assets/photos/lexus-silver-hero.jpg
+  alt: Silver Lexus coupe parked beside a brick wall and trees
+  wide: true
+cover:
+  title: What your motor policy can include
+  items:
+    - title: Third-party cover
+      text: Required by law. It pays for injury or damage your vehicle causes to other people and their property.
+    - title: Own damage
+      text: Pays to repair your own car after an accident, fire, flood or theft.
+    - title: Zero depreciation
+      text: The insurer pays for replaced parts without a deduction for their age. Most useful for newer and costlier cars.
+    - title: Engine protection
+      text: Water in the engine is a common monsoon problem, and a basic policy may not pay for it.
+    - title: Roadside help
+      text: Towing, a jump start or a tyre change if you are stranded.
+    - title: Return to invoice
+      text: If the car is stolen or written off, this can pay its invoice value instead of its current value.
+showCars: true
+documents:
+  title: What to keep ready
+  photo: ../../assets/photos/signing.jpg
+  alt: Hands signing a printed form
+  items:
+    - Registration certificate
+    - Last year's policy, even if it has expired
+    - Your PAN and address proof
+    - Photos of the car, if the policy has lapsed
+questions:
+  - q: My policy has expired. Can I still renew?
+    a: Usually, yes. The insurer may want to inspect the car first. Try not to drive it until you are covered, because third-party insurance is a legal requirement.
+  - q: Will I lose my no-claim bonus if I change insurer?
+    a: No. The bonus belongs to you and moves with you, as long as you renew in time.
+  - q: Do you insure luxury cars?
+    a: Yes. Repairs cost more on these cars, so we look closely at depreciation and engine cover.
+cta:
+  style: framed
+  title: Renewal coming up?
+  text: Send us your registration number and last policy. We will reply with your options.
+  photo: ../../assets/photos/bmw.jpg
+  alt: Two yellow BMW cars under trees

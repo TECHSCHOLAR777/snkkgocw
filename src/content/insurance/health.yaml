@@ -1,0 +1,39 @@
+name: Health insurance
+order: 2
+description: Health plans for you, your parents and your children in Delhi NCR, with room limits, waiting periods and exclusions explained.
+hero:
+  title: Health cover for every generation at home
+  text: Plans for you, your parents and your children, chosen to suit your medical history, city and budget.
+  photo: ../../assets/photos/mother-children.jpg
+  alt: Mother laughing with her two children in a flower garden
+cover:
+  title: Choose the plan that fits your family
+  items:
+    - title: For yourself
+      text: One person, one sum insured. A sensible start while you are young and healthy.
+    - title: Family floater
+      text: One sum insured that the whole family shares through the year.
+    - title: For parents
+      text: Plans for older people have more conditions. We go through them with you line by line.
+    - title: Top-up plan
+      text: Adds to cover you already have, such as the policy from your employer.
+documents:
+  title: What we need to know first
+  photo: ../../assets/photos/hospital.jpg
+  alt: Doctor sitting beside a patient in a hospital room
+  items:
+    - Everyone's age
+    - Any illness, surgery or regular medicine
+    - The city you would be treated in
+    - Any policy you already have
+questions:
+  - q: Will it cover an illness I already have?
+    a: Often yes, after a waiting period that depends on the plan. Tell us everything at the start, because a condition you leave out can get a claim rejected.
+  - q: My company already covers me. Do I need more?
+    a: Employer cover usually ends when the job does. Many people keep a small policy of their own for that reason.
+  - q: Can you help while we are at the hospital?
+    a: Yes. Call us, and we will tell you which papers the insurer needs and follow up with them.
+cta:
+  style: plain
+  title: Who would you like to cover?
+  text: Send us their ages on WhatsApp and we will begin.

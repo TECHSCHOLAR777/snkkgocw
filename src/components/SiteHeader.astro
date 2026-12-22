@@ -1,0 +1,86 @@
+---
+import Button from './Button.astro';
+import Logo from './Logo.astro';
+import { nav, site } from '../lib/site';
+
+const path = Astro.url.pathname;
+const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));
+---
+
+<header class="sticky top-0 z-50 bg-white shadow-card" data-site-header>
+  <div class="wrap flex items-center justify-between gap-2 py-3 lg:gap-3 xl:py-4">
+    <a href="/" aria-label="SNKK Group of Companies, home" class="rounded-lg">
+      <Logo />
+    </a>
+
+    <button
+      type="button"
+      class="min-h-12 cursor-pointer rounded-lg bg-pale px-4 text-label font-medium text-navy aria-expanded:bg-navy aria-expanded:text-white md:hidden"
+      aria-expanded="false"
+      aria-controls="primary-nav"
+      data-nav-toggle
+    >
+      Menu
+    </button>
+
+    <nav
+      id="primary-nav"
+      aria-label="Primary"
+      class="absolute inset-x-0 top-full hidden max-h-[calc(100dvh-4.5rem)] overflow-y-auto bg-white shadow-card md:static md:block md:overflow-visible md:shadow-none"
+      data-nav
+    >
+      <ul class="wrap flex flex-col gap-2 pt-1 pb-5 md:flex-row md:gap-1 md:p-0 xl:gap-1.5">
+        {[{ href: '/', label: 'Home' }, ...nav].map(({ href, label }) => {
+          const active = isActive(href);
+          return (
+            <li class:list={[href === '/' && 'md:hidden']}>
+              <a
+                href={href}
+                aria-current={active ? 'page' : undefined}
+                class:list={[
+                  'flex min-h-12 items-center justify-center rounded-lg px-2.5 text-label font-medium transition-colors duration-150 md:min-h-11 md:px-1.5 md:text-[1rem] lg:px-2.5 xl:min-w-26.5 xl:text-label',
+                  active ? 'bg-navy text-white' : 'bg-pale text-navy hover:bg-panel md:text-ink',
+                ]}
+              >
+                {label}
+              </a>
+            </li>
+          );
+        })}
+      </ul>
+    </nav>
+
+    <div class="hidden gap-3 lg:flex">
+      <Button href={site.phoneHref} tone="pale" icon="phone" class="max-wide:hidden">{site.phone}</Button>
+      <Button href={site.whatsappHref} tone="sun" icon="message" class="max-xl:gap-2 max-xl:px-4">WhatsApp us</Button>
+    </div>
+  </div>
+</header>
+
+<script>
+  const header = document.querySelector<HTMLElement>('[data-site-header]');
+  const toggle = header?.querySelector<HTMLButtonElement>('[data-nav-toggle]');
+  const nav = header?.querySelector<HTMLElement>('[data-nav]');
+
+  if (header && toggle && nav) {
+    const isOpen = () => toggle.getAttribute('aria-expanded') === 'true';
+    const setOpen = (open: boolean) => {
+      toggle.setAttribute('aria-expanded', String(open));
+      toggle.textContent = open ? 'Close' : 'Menu';
+      nav.classList.toggle('hidden', !open);
+    };
+
+    toggle.addEventListener('click', () => setOpen(!isOpen()));
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && isOpen()) {
+        setOpen(false);
+        toggle.focus();
+      }
+    });
+    document.addEventListener('click', (e) => {
+      if (isOpen() && !header.contains(e.target as Node)) setOpen(false);
+    });
+    // Back button can restore the page with the menu still open.
+    window.addEventListener('pageshow', () => setOpen(false));
+  }
+</script>

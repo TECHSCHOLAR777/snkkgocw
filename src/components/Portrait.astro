@@ -1,0 +1,41 @@
+---
+// Cut-out portrait whose head rises above its panel. The panel is CSS.
+import type { CollectionEntry } from 'astro:content';
+import Photo from './Photo.astro';
+
+interface Props {
+  person: CollectionEntry<'people'>;
+  sizes?: string;
+  eager?: boolean;
+  /** Frame shape as width / height. */
+  ratio?: number;
+  /** Cut-out width and top, as a share of the frame. */
+  width?: number;
+  top?: number;
+  /** Corner classes for frame and panel. */
+  frame?: string;
+  panel?: string;
+}
+const { person, eager = false } = Astro.props;
+const {
+  sizes = '(min-width: 1440px) 440px, (min-width: 768px) 33vw, 92vw',
+  ratio = 421 / 470,
+  width = person.data.photoWidth,
+  top = person.data.photoTop,
+  frame = 'rounded-b-[2rem]',
+  panel = 'rounded-[2rem]',
+} = Astro.props;
+const pct = (n: number) => `${(n * 100).toFixed(1)}%`;
+---
+
+<div class:list={['relative overflow-hidden', frame]} style={{ aspectRatio: ratio }}>
+  <div class:list={['absolute inset-x-0 top-[15%] bottom-0 bg-panel', panel]}></div>
+  <Photo
+    src={person.data.photo}
+    alt={`Portrait of ${person.data.name}`}
+    sizes={sizes}
+    eager={eager}
+    class="absolute left-1/2 h-auto max-w-none -translate-x-1/2"
+    style={`width: ${pct(width)}; top: ${pct(top)}`}
+  />
+</div>

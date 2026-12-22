@@ -1,0 +1,65 @@
+---
+// The last section of a page. Each page uses a different style.
+import type { ImageMetadata } from 'astro';
+import ContactButtons from './ContactButtons.astro';
+import Photo from './Photo.astro';
+
+interface Props {
+  /** plain: text only. split: photo to the page edge. framed: wide photo below. card: blue card. */
+  style: 'plain' | 'split' | 'framed' | 'card';
+  title: string;
+  text: string;
+  photo?: ImageMetadata;
+  alt?: string;
+}
+const { style, title, text, photo, alt = '' } = Astro.props;
+---
+
+{style === 'plain' && (
+  <section class="bg-pale">
+    <div class="wrap flex flex-col items-center py-12 text-center lg:py-19">
+      <h2 class="text-h2">{title}</h2>
+      <p class="mt-4 text-lead text-muted">{text}</p>
+      <ContactButtons class="mt-7 max-sm:w-full" />
+    </div>
+  </section>
+)}
+
+{style === 'split' && (
+  <section class="grid bg-pale lg:min-h-95 lg:grid-cols-[800fr_640fr]">
+    <div class="flex flex-col items-center justify-center px-5 pt-10 pb-6 text-center lg:py-10">
+      <h2 class="max-w-155 text-h2">{title}</h2>
+      <p class="mt-4 max-w-135 text-lead text-muted">{text}</p>
+      <ContactButtons class="mt-7 max-sm:w-full" />
+    </div>
+    <div class="relative aspect-[390/240] lg:aspect-auto">
+      {photo && <Photo src={photo} alt={alt} sizes="(min-width: 1024px) 45vw, 100vw" class="absolute inset-0 size-full object-cover" />}
+    </div>
+  </section>
+)}
+
+{style === 'framed' && (
+  <section class="wrap flex flex-col items-center py-12 text-center lg:py-16">
+    <h2 class="text-h2">{title}</h2>
+    <p class="mt-3 max-w-150 text-lead text-muted">{text}</p>
+    <ContactButtons call="pale" class="mt-6 max-sm:w-full" />
+    <div class="mt-9 aspect-[350/200] w-full overflow-hidden rounded-[2rem] lg:aspect-[1312/340]">
+      {photo && <Photo src={photo} alt={alt} sizes="(min-width: 1440px) 1312px, 92vw" />}
+    </div>
+  </section>
+)}
+
+{style === 'card' && (
+  <section class="wrap py-12 lg:py-18">
+    <div class="grid overflow-hidden rounded-[2rem] bg-navy lg:min-h-84 lg:grid-cols-[764fr_548fr]">
+      <div class="flex flex-col items-center justify-center px-5 py-9 text-center">
+        <h2 class="max-w-150 text-h2 text-white">{title}</h2>
+        <p class="mt-3.5 max-w-130 text-lead text-pale">{text}</p>
+        <ContactButtons class="mt-7 max-sm:w-full" />
+      </div>
+      <div class="relative aspect-[350/220] lg:aspect-auto">
+        {photo && <Photo src={photo} alt={alt} sizes="(min-width: 1024px) 548px, 92vw" class="absolute inset-0 size-full object-cover" />}
+      </div>
+    </div>
+  </section>
+)}

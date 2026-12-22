@@ -1,0 +1,65 @@
+---
+import Logo from './Logo.astro';
+import { pending, site } from '../lib/site';
+
+const links = [
+  { href: '/insurance/vehicle/', label: 'Vehicle insurance' },
+  { href: '/insurance/health/', label: 'Health insurance' },
+  { href: '/insurance/life/', label: 'Life insurance' },
+  { href: '/loans/', label: 'Loans' },
+  { href: '/property/', label: 'Property' },
+  { href: '/awards/', label: 'Awards' },
+  { href: '/about/', label: 'About' },
+  { href: '/contact/', label: 'Contact' },
+];
+const card = 'flex min-w-0 flex-col gap-3 rounded-2xl border border-outline p-3 sm:p-6';
+const box = 'flex min-h-13.5 items-center justify-center rounded-[10px] border border-outline px-2 py-3 text-center';
+const link = `${box} font-medium transition-colors duration-150 hover:border-white hover:bg-white/10`;
+---
+
+<footer class="glow text-small text-white">
+  <div class="wrap grid gap-6 py-10 lg:grid-cols-[380fr_500fr_384fr] lg:py-16">
+    <div class={card}>
+      <a href="/" aria-label="SNKK Group of Companies, home" class={`${link} grow`}><Logo light /></a>
+      <p class:list={[box, 'text-[1.625rem] font-medium text-amber italic sm:text-[1.75rem]']}>{site.tagline}</p>
+      <p class:list={[box, 'px-4']}>Insurance, loans and property, from one team in Delhi.</p>
+    </div>
+
+    <nav aria-labelledby="footer-explore" class={card}>
+      <h2 id="footer-explore" class="text-center text-label font-medium text-amber">Explore</h2>
+      <ul class="grid grow grid-cols-2 gap-2 sm:gap-3">
+        {links.map(({ href, label }) => (
+          <li class="flex"><a href={href} class:list={[link, 'w-full max-sm:px-0.5 max-sm:text-[0.9375rem]']}>{label}</a></li>
+        ))}
+      </ul>
+    </nav>
+
+    <div class={card}>
+      <h2 class="text-center text-label font-medium text-amber">Reach us</h2>
+      <a href={site.whatsappHref} target="_blank" rel="noopener noreferrer" class:list={[link, 'border-sun']}>WhatsApp {site.phone}</a>
+      <a href={site.phoneHref} class={link}>Call {site.phone}</a>
+      <address class:list={[box, 'grow not-italic']}>{site.address[0]}<br />{site.address[1]}</address>
+      <p class={box}>{site.domain}</p>
+    </div>
+
+    <div class="flex flex-col gap-2 rounded-2xl border border-outline px-4 py-6 text-center max-sm:text-[1rem] lg:col-span-3 lg:px-7">
+      <p>
+        Insurance is the subject matter of solicitation. Policy terms are set by the insurer.{' '}
+        <br class="max-lg:hidden" />
+        Loan approval, amount and interest rate are decided by the lender.
+      </p>
+      <p>
+        &copy; {new Date().getFullYear()} {site.name} &middot; SNKK Associates MSME registration {site.msme} &middot; Insurance licence number: {site.insuranceLicence || pending.toLowerCase()}
+      </p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .glow {
+    background:
+      radial-gradient(60% 55% at 45% 0%, rgb(0 102 178 / 0.95), transparent),
+      radial-gradient(45% 75% at 90% 105%, rgb(196 55 108 / 0.9), transparent),
+      var(--color-night);
+  }
+</style>

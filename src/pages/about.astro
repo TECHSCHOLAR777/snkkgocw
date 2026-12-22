@@ -1,0 +1,85 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Button from '../components/Button.astro';
+import Closing from '../components/Closing.astro';
+import Hero from '../components/Hero.astro';
+import PersonCard from '../components/PersonCard.astro';
+import Photo from '../components/Photo.astro';
+import Portrait from '../components/Portrait.astro';
+import { site } from '../lib/site';
+import logo from '../assets/brand/logo.png';
+import indiaGate from '../assets/photos/india-gate.jpg';
+import handshake from '../assets/photos/handshake.jpg';
+
+const people = (await getCollection('people')).sort((a, b) => a.data.order - b.data.order);
+const ceo = people.find((p) => p.data.role === 'CEO')!;
+---
+
+<Base
+  title="About us"
+  description="Meet Sunil Kumar Aggarwal, Kavita Garg and Rishi Garg, who run SNKK Group of Companies in Rama Vihar, Delhi."
+>
+  <Hero
+    title="Experience you can speak to directly"
+    text="Sunil Kumar Aggarwal leads the group with Kavita Garg and Rishi Garg. Together they look after insurance, loans and property across Delhi NCR."
+  >
+    <div class="mx-auto w-full max-w-130 lg:mr-0">
+      <Portrait person={ceo} ratio={520 / 540} width={1.077} top={0.033} frame="rounded-b-[2.5rem]" panel="rounded-[2.5rem]" sizes="(min-width: 1024px) 560px, 100vw" eager />
+    </div>
+  </Hero>
+
+  <section class="wrap py-12 lg:py-24">
+    <h2 class="text-center text-h2">One group, two specialist companies</h2>
+    <div class="mt-7 grid gap-6 text-center lg:mt-12 lg:grid-cols-[400fr_888fr]">
+      <div class="flex flex-col items-center justify-center gap-4 rounded-[2rem] bg-mist p-7 lg:row-span-2 lg:p-10">
+        <Image src={logo} alt="SNKK logo" width={216} densities={[1, 2]} class="h-auto w-54" />
+        <h3 class="text-h3">{site.name}</h3>
+        <p class="text-[1.75rem] leading-10 font-medium text-ember italic">{site.tagline}</p>
+      </div>
+      <div class="flex flex-col items-center gap-3 rounded-[1.25rem] bg-pale px-5.5 py-7 lg:p-8">
+        <h3 class="text-h3">SNKK Loan and Insurance Consultancy</h3>
+        <p>Vehicle, health and life insurance, with help on renewals and claims. Car, home, property, business and personal loans.</p>
+        <div class="mt-2 flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
+          <Button href="/insurance/">Insurance</Button>
+          <Button href="/loans/">Loans</Button>
+        </div>
+      </div>
+      <div class="warm flex flex-col items-center gap-3 rounded-[1.25rem] px-5.5 py-7 lg:p-8">
+        <h3 class="text-h3">SNKK Associates</h3>
+        <p>Sale and purchase of property. MSME registration <span class="whitespace-nowrap">{site.msme}</span>.</p>
+        <Button href="/property/" class="mt-2 max-sm:w-full">Property</Button>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap pb-12 lg:pb-24">
+    <h2 class="text-center text-h2">Leadership</h2>
+    <div class="mt-7 grid gap-10 md:grid-cols-3 md:gap-6">
+      {people.map((person) => <PersonCard person={person} />)}
+    </div>
+  </section>
+
+  <section class="bg-mist py-12 lg:py-24">
+    <div class="wrap grid items-center gap-7 lg:grid-cols-[460fr_772fr] lg:gap-20">
+      <div class="aspect-[350/340] overflow-hidden rounded-[2rem] shadow-photo lg:aspect-[460/520]">
+        <Photo src={indiaGate} alt="India Gate in New Delhi at dusk" sizes="(min-width: 1024px) 460px, 92vw" class="size-full object-cover object-bottom" />
+      </div>
+      <div>
+        <h2 class="text-h2">Based in Rama Vihar, working across Delhi NCR</h2>
+        <p class="mt-4 max-w-130 text-lead">Most clients reach us by phone or WhatsApp. If you would rather meet in person, you are welcome at the office.</p>
+        <address class="mt-4 text-label font-medium text-navy not-italic">{site.address.join(' ')}</address>
+        <Button href="/contact/" tone="blue" class="mt-5 max-sm:w-full">Contact us</Button>
+      </div>
+    </div>
+  </section>
+
+  <Closing
+    style="card"
+    title="Talk to the people in charge"
+    text="Ask for Sunil, Kavita or Rishi by name."
+    photo={handshake}
+    alt="Handshake over papers on a desk"
+  />
+</Base>

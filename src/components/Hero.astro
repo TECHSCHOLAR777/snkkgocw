@@ -1,0 +1,30 @@
+---
+import type { ImageMetadata } from 'astro';
+import ContactButtons from './ContactButtons.astro';
+import PhotoFrame from './PhotoFrame.astro';
+
+interface Props {
+  title: string;
+  text: string;
+  photo?: ImageMetadata;
+  alt?: string;
+  /** Landscape frame, for cars. */
+  wide?: boolean;
+  /** Home page: larger title, stronger plate. */
+  home?: boolean;
+}
+const { title, text, photo, alt = '', wide = false, home = false } = Astro.props;
+---
+
+<section class="bg-pale">
+  <div class="wrap grid items-center gap-7 pt-9 pb-10 lg:min-h-150 lg:grid-cols-[600fr_624fr] lg:gap-22 lg:py-9">
+    <div class:list={[!home && 'lg:pr-10']}>
+      <h1 class={home ? 'text-display' : 'text-h1'}>{title}</h1>
+      <p class="mt-5.5 max-w-140 text-lead">{text}</p>
+      <ContactButtons class="mt-7.5" />
+    </div>
+    <slot>
+      {photo && <PhotoFrame photo={photo} alt={alt} wide={wide} strong={home} />}
+    </slot>
+  </div>
+</section>

@@ -1,0 +1,16 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Portrait from './Portrait.astro';
+
+interface Props {
+  person: CollectionEntry<'people'>;
+}
+const { person } = Astro.props;
+---
+
+<article class="text-center">
+  <Portrait person={person} />
+  <h3 class="mt-4 text-h3 lg:mt-6">{person.data.name}</h3>
+  <p class="mt-1 text-label font-medium text-ember">{person.data.role}</p>
+  <p class="mt-1 text-small text-muted">{person.data.experience}</p>
+</article>

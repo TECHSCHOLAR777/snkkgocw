@@ -1,0 +1,95 @@
+---
+// A native scroll-snap row: works by swipe, keyboard and without JavaScript.
+import Photo from './Photo.astro';
+import kona from '../assets/photos/rail-kona.jpg';
+import bmw from '../assets/photos/rail-bmw.jpg';
+import lexus from '../assets/photos/rail-lexus.jpg';
+
+const slides = [
+  { title: 'Everyday cars', text: 'Hatchbacks, sedans and compact SUVs.', photo: kona, alt: 'Red Hyundai Kona parked beside a green hedge' },
+  { title: 'Performance cars', text: 'BMW, Mercedes and sports models.', photo: bmw, alt: 'Two yellow BMW cars parked under trees' },
+  { title: 'Luxury cars', text: 'Lexus and other premium brands.', photo: lexus, alt: 'Silver Lexus coupe beside a brick wall' },
+];
+---
+
+<div class="relative" data-rail>
+  <div
+    class="track flex snap-x snap-mandatory gap-4 overflow-x-auto max-lg:-mx-5 max-lg:scroll-px-5 max-lg:px-5 lg:gap-0 lg:rounded-[2rem] lg:bg-pale"
+    tabindex="0"
+    role="group"
+    aria-label="Cars we work with"
+    data-rail-track
+  >
+    {slides.map((slide) => (
+      <article class="flex w-[86%] shrink-0 snap-start flex-col-reverse overflow-hidden rounded-[1.25rem] bg-pale sm:w-[60%] lg:grid lg:h-110 lg:w-full lg:grid-cols-[472fr_840fr] lg:rounded-none" data-rail-slide>
+        <div class="px-5 py-5 text-center lg:self-center lg:px-14 lg:pb-14 lg:text-left">
+          <h3 class="text-h3 lg:text-h2">{slide.title}</h3>
+          <p class="mt-1.5 max-w-75 text-small text-muted max-lg:mx-auto lg:mt-3 lg:text-lead">{slide.text}</p>
+        </div>
+        <div class="aspect-[840/440] overflow-hidden lg:aspect-auto lg:h-full">
+          <Photo src={slide.photo} alt={slide.alt} sizes="(min-width: 1024px) 840px, (min-width: 640px) 60vw, 86vw" />
+        </div>
+      </article>
+    ))}
+  </div>
+
+  <div class="absolute bottom-14 left-12 hidden lg:flex" data-rail-dots hidden>
+    {slides.map((slide, i) => (
+      <button type="button" class="dot flex h-11 cursor-pointer items-center px-1" aria-label={`Show ${slide.title.toLowerCase()}`} aria-current={i === 0 ? 'true' : undefined}>
+        <span></span>
+      </button>
+    ))}
+  </div>
+</div>
+
+<style>
+  .track {
+    scrollbar-width: none;
+  }
+
+  .dot span {
+    display: block;
+    width: 1.5rem;
+    height: 6px;
+    border-radius: 3px;
+    background: var(--color-sky);
+    transition: width 0.25s, background-color 0.25s;
+  }
+
+  .dot[aria-current] span {
+    width: 2.5rem;
+    background: var(--color-sun);
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-rail]').forEach((rail) => {
+    const track = rail.querySelector<HTMLElement>('[data-rail-track]')!;
+    const slides = [...rail.querySelectorAll<HTMLElement>('[data-rail-slide]')];
+    const dotBox = rail.querySelector<HTMLElement>('[data-rail-dots]')!;
+    const dots = [...dotBox.querySelectorAll('button')];
+    dotBox.hidden = false;
+
+    dots.forEach((dot, i) =>
+      dot.addEventListener('click', () => {
+        const smooth = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+        track.scrollTo({ left: slides[i].offsetLeft - slides[0].offsetLeft, behavior: smooth ? 'smooth' : 'auto' });
+      }),
+    );
+
+    const watcher = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          const current = slides.indexOf(entry.target as HTMLElement);
+          dots.forEach((dot, i) => {
+            if (i === current) dot.setAttribute('aria-current', 'true');
+            else dot.removeAttribute('aria-current');
+          });
+        }
+      },
+      { root: track, threshold: 0.6 },
+    );
+    slides.forEach((slide) => watcher.observe(slide));
+  });
+</script>

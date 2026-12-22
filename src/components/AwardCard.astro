@@ -1,0 +1,26 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Photo from './Photo.astro';
+
+interface Props {
+  award: CollectionEntry<'awards'>;
+}
+const { award } = Astro.props;
+const { name, from, year, photo, alt, focus, wide } = award.data;
+---
+
+<article class="flex h-full flex-col gap-5 rounded-[1.25rem] bg-white p-4 pb-7 text-center shadow-card">
+  <div class="h-80 overflow-hidden rounded-xl">
+    <Photo
+      src={photo}
+      alt={alt}
+      sizes={wide ? '(min-width: 640px) 48vw, 92vw' : '(min-width: 1024px) 380px, (min-width: 640px) 45vw, 92vw'}
+      style={`object-position: ${focus}`}
+    />
+  </div>
+  <div>
+    <h3 class="text-h3">{name}</h3>
+    <p class="mt-1 text-muted">{from}</p>
+    <p class="mt-1 text-label font-medium text-ember">{year}</p>
+  </div>
+</article>

@@ -1,0 +1,122 @@
+@import 'tailwindcss';
+@import '@fontsource/poppins/latin-400.css';
+@import '@fontsource/poppins/latin-500.css';
+@import '@fontsource/poppins/latin-500-italic.css';
+@import '@fontsource/poppins/latin-600.css';
+
+/* Design tokens, taken from the Figma file. Text sizes run smoothly from the
+   390px phone design to the 1440px desktop design. */
+@theme {
+  --color-*: initial;
+  --color-navy: #004c8f;
+  --color-navy-deep: #00427d; /* text on orange: navy misses 4.5:1 contrast there */
+  --color-blue: #0066b3;
+  --color-sky: #7db3dc;
+  --color-panel: #bed6e9;
+  --color-pale: #e6f0f8;
+  --color-mist: #f4f8fc;
+  --color-white: #ffffff;
+  --color-ink: #1d3a55;
+  --color-muted: #4f6679;
+  --color-night: #042244;
+  --color-outline: #5f86b0;
+  --color-sun: #ff9a2e;
+  --color-coral: #ff7a59;
+  --color-flame: #f0648c;
+  --color-amber: #ffc078;
+  --color-ember: #b83163;
+
+  --font-sans: 'Poppins', system-ui, sans-serif;
+
+  --text-*: initial;
+  --text-display: clamp(2.375rem, 1.679rem + 2.857vw, 4.25rem);
+  --text-display--line-height: clamp(3rem, 2.35rem + 2.667vw, 4.75rem);
+  --text-display--letter-spacing: -0.025em;
+  --text-h1: clamp(2.125rem, 1.614rem + 2.095vw, 3.5rem);
+  --text-h1--line-height: clamp(2.6875rem, 2.154rem + 2.19vw, 4.125rem);
+  --text-h1--letter-spacing: -0.02em;
+  --text-h2: clamp(1.875rem, 1.55rem + 1.333vw, 2.75rem);
+  --text-h2--line-height: clamp(2.375rem, 2.004rem + 1.524vw, 3.375rem);
+  --text-h2--letter-spacing: -0.015em;
+  --text-h3: clamp(1.5rem, 1.454rem + 0.19vw, 1.625rem);
+  --text-h3--line-height: clamp(1.875rem, 1.736rem + 0.571vw, 2.25rem);
+  --text-h3--letter-spacing: -0.005em;
+  --text-lead: clamp(1.125rem, 1.079rem + 0.19vw, 1.25rem);
+  --text-lead--line-height: clamp(1.75rem, 1.634rem + 0.476vw, 2.0625rem);
+  --text-body: 1.1875rem;
+  --text-body--line-height: 1.9375rem;
+  --text-small: 1.125rem;
+  --text-small--line-height: 1.75rem;
+  --text-label: 1.0625rem;
+  --text-label--line-height: 1.625rem;
+
+  --shadow-card: 0 6px 20px rgb(0 46 92 / 0.1);
+  --shadow-photo: 0 20px 40px rgb(0 46 92 / 0.18);
+
+  --breakpoint-wide: 89rem;
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+    scroll-padding-top: 6.5rem;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  body {
+    background: var(--color-white);
+    color: var(--color-ink);
+    font-size: var(--text-body);
+    line-height: var(--text-body--line-height);
+  }
+
+  h1, h2, h3 {
+    color: var(--color-navy);
+    font-weight: 600;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-ember);
+    outline-offset: 3px;
+  }
+
+  footer :focus-visible {
+    outline-color: var(--color-amber);
+  }
+}
+
+/* Page width of the design: 1312px of content with side margins. */
+@utility wrap {
+  width: 100%;
+  max-width: 90rem;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, -0.25rem + 5vw, 4rem);
+}
+
+@utility warm {
+  background: linear-gradient(135deg, #ffe0bd, #fbcbdc);
+}
+
+/* Soft dissolve between pages, as in the approved prototype. */
+@view-transition {
+  navigation: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  @view-transition {
+    navigation: none;
+  }
+
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

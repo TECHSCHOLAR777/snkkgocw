@@ -1,0 +1,95 @@
+---
+import { getCollection } from 'astro:content';
+import type { ImageMetadata } from 'astro';
+import Base from '../../layouts/Base.astro';
+import Button from '../../components/Button.astro';
+import Closing from '../../components/Closing.astro';
+import Hero from '../../components/Hero.astro';
+import NameBoxes from '../../components/NameBoxes.astro';
+import Photo from '../../components/Photo.astro';
+import Questions from '../../components/Questions.astro';
+import { insurers } from '../../lib/site';
+import familyCar from '../../assets/photos/family-car.jpg';
+import bmw from '../../assets/photos/bmw.jpg';
+import hospital from '../../assets/photos/hospital.jpg';
+import youngFamily from '../../assets/photos/young-family.jpg';
+import deal from '../../assets/photos/deal.jpg';
+
+const types = (await getCollection('insurance')).sort((a, b) => a.data.order - b.data.order);
+
+const intro: Record<string, { text: string; photo: ImageMetadata; alt: string }> = {
+  vehicle: {
+    text: 'Third-party or comprehensive cover, for an everyday car or a luxury model. We also insure two-wheelers and commercial vehicles, and can help if your policy has expired.',
+    photo: bmw,
+    alt: 'Two yellow BMW cars under trees',
+  },
+  health: {
+    text: 'A hospital bill is the wrong time to find out what a policy leaves out. We explain room limits, waiting periods and exclusions before you buy.',
+    photo: hospital,
+    alt: 'Doctor sitting beside a patient in a hospital room',
+  },
+  life: {
+    text: 'If your income stopped tomorrow, how long could your family manage? We start with that number and work out the cover from there.',
+    photo: youngFamily,
+    alt: 'Young couple holding their small child',
+  },
+};
+
+const questions = [
+  { q: 'Do I pay you a fee?', a: 'Please ask us before you start. We will tell you exactly who pays whom, so nothing surprises you later.' },
+  { q: 'Can you look at a policy I already have?', a: 'Yes. Send a photo of the first page on WhatsApp and we will tell you what it covers.' },
+  { q: 'Can I buy a policy on this website?', a: 'No. We would rather speak to you first, on WhatsApp or by phone.' },
+];
+---
+
+<Base
+  title="Vehicle, health and life insurance"
+  description="Compare vehicle, health and life insurance from several insurers with SNKK in Delhi NCR. We explain exclusions before you sign and help with renewals and claims."
+>
+  <Hero
+    title="Know exactly what you are covered for"
+    text="We compare plans from several insurers, explain the exclusions and help you choose before you sign anything."
+    photo={familyCar}
+    alt="Parents playing with their baby on the living room floor"
+  />
+
+  <section class="wrap flex flex-col gap-12 py-12 lg:gap-18 lg:py-24" aria-label="Types of insurance">
+    {types.map((type, i) => (
+      <div class="grid items-center gap-6 lg:grid-cols-2 lg:gap-18">
+        <div class:list={['aspect-[620/380] overflow-hidden rounded-[2rem] shadow-photo', i % 2 === 1 && 'lg:order-last']}>
+          <Photo src={intro[type.id].photo} alt={intro[type.id].alt} sizes="(min-width: 1024px) 620px, 92vw" class="size-full object-cover object-[center_30%]" />
+        </div>
+        <div>
+          <h2 class="text-h2">{type.data.name}</h2>
+          <p class="mt-4 max-w-125 text-lead text-muted">{intro[type.id].text}</p>
+          <Button href={`/insurance/${type.id}/`} tone="blue" class="mt-5 max-sm:w-full">{type.data.name}</Button>
+        </div>
+      </div>
+    ))}
+  </section>
+
+  <section class="wrap grid gap-6 pb-12 text-center md:grid-cols-2 lg:pb-24" aria-label="After you buy">
+    <div class="rounded-[2rem] bg-pale px-5.5 py-7 lg:p-10">
+      <h2 class="text-h3">Renewals</h2>
+      <p class="mt-3">We contact you before the due date, check that the cover still suits you and handle the renewal.</p>
+    </div>
+    <div class="warm rounded-[2rem] px-5.5 py-7 lg:p-10">
+      <h2 class="text-h3">Claims</h2>
+      <p class="mt-3">Call us as soon as something happens. We explain what the insurer needs and follow up until there is a decision.</p>
+    </div>
+  </section>
+
+  <section class="bg-mist py-12 lg:py-14">
+    <div class="wrap"><NameBoxes title="Insurers we work with" names={insurers} /></div>
+  </section>
+
+  <Questions items={questions} />
+
+  <Closing
+    style="card"
+    title="Let us read your policy"
+    text="Send a photo of the first page. We will tell you what it covers and what it leaves out."
+    photo={deal}
+    alt="Couple talking with an adviser across a desk"
+  />
+</Base>

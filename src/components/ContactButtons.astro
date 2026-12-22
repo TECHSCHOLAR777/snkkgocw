@@ -1,0 +1,16 @@
+---
+import Button from './Button.astro';
+import { site } from '../lib/site';
+
+interface Props {
+  whatsapp?: 'sun' | 'navy';
+  call?: 'white' | 'pale';
+  class?: string;
+}
+const { whatsapp = 'sun', call = 'white', class: className } = Astro.props;
+---
+
+<div class:list={['flex flex-col gap-2.5 sm:flex-row sm:gap-3', className]}>
+  <Button href={site.whatsappHref} tone={whatsapp} icon="message">WhatsApp us</Button>
+  <Button href={site.phoneHref} tone={call} icon="phone">Call {site.phone}</Button>
+</div>

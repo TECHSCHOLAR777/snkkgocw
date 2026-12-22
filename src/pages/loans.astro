@@ -1,0 +1,89 @@
+---
+import Base from '../layouts/Base.astro';
+import Button from '../components/Button.astro';
+import CheckList from '../components/CheckList.astro';
+import ContactButtons from '../components/ContactButtons.astro';
+import Hero from '../components/Hero.astro';
+import NameBoxes from '../components/NameBoxes.astro';
+import Photo from '../components/Photo.astro';
+import Questions from '../components/Questions.astro';
+import TextCards from '../components/TextCards.astro';
+import { lenders, site } from '../lib/site';
+import coupleHome from '../assets/photos/couple-home.jpg';
+import lexus from '../assets/photos/lexus-silver.jpg';
+
+const loans = [
+  { title: 'Home loan', text: 'To buy, to build, or to move an existing loan to another bank.' },
+  { title: 'Loan against property', text: 'Borrow against a home, shop or plot you already own.' },
+  { title: 'Business loan', text: 'For stock, equipment, a new branch or a slow month.' },
+  { title: 'Personal loan', text: 'No security needed. It usually costs more, so we check the alternatives first.' },
+];
+
+const papers = [
+  { title: 'If you have a salary', items: ['PAN and Aadhaar', 'Last three salary slips', 'Six months of bank statements', 'Form 16'] },
+  { title: 'If you run a business', items: ['PAN and Aadhaar', 'Two to three years of tax returns', 'Twelve months of bank statements', 'Proof of business'] },
+];
+
+const questions = [
+  { q: 'Can you guarantee approval?', a: 'No, and be careful of anyone who says they can. The bank decides. We make sure your file is complete and goes to a lender likely to consider it.' },
+  { q: 'A bank has already refused me. Is it worth trying?', a: 'Yes. Tell us what the bank said. Sometimes another lender is a better fit, and sometimes it is wiser to wait a few months.' },
+  { q: 'Will asking you affect my credit score?', a: 'Talking to us does not. A bank may check your score once you apply, and we will ask you before that happens.' },
+];
+---
+
+<Base
+  title="Car, home, business and personal loans"
+  description="SNKK compares banks and NBFCs for car, home, property, business and personal loans in Delhi NCR, prepares your file and follows up until there is a decision."
+>
+  <Hero
+    title="The right loan, with a team beside you"
+    text="We compare banks and NBFCs to find a rate that suits you, prepare your file and follow up until there is a decision."
+    photo={coupleHome}
+    alt="Smiling couple sitting on a sofa at home"
+  />
+
+  <section class="wrap grid items-center gap-6 py-12 lg:grid-cols-[660fr_580fr] lg:gap-18 lg:py-24">
+    <div class="aspect-[660/440] overflow-hidden rounded-[2rem] shadow-photo">
+      <Photo src={lexus} alt="Silver Lexus coupe beside a brick wall" sizes="(min-width: 1024px) 660px, 92vw" />
+    </div>
+    <div>
+      <h2 class="text-h2">Car loans</h2>
+      <p class="mt-4 text-lead text-muted">New or used, a family hatchback or a Lexus. We can arrange the loan and the insurance together, so you deal with one team.</p>
+      <Button href={site.whatsappHref} tone="sun" icon="message" class="mt-5 max-sm:w-full">Ask about a car loan</Button>
+    </div>
+  </section>
+
+  <TextCards title="Loans for your home, your business and yourself" items={loans} class="pb-12 lg:pb-24" />
+
+  <section class="bg-mist py-12 lg:py-14">
+    <div class="wrap"><NameBoxes title="Lenders we work with" names={lenders} /></div>
+  </section>
+
+  <section class="wrap py-12 lg:py-24">
+    <h2 class="text-center text-h2">Documents to keep ready</h2>
+    <div class="mt-7 grid gap-6 md:grid-cols-2 lg:mt-10">
+      {papers.map(({ title, items }) => (
+        <div class="rounded-3xl bg-pale p-5 lg:p-7">
+          <h3 class="mb-5 text-center text-h3">{title}</h3>
+          <CheckList items={items} />
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <Questions items={questions} class="bg-mist" />
+
+  <section class="bg-pale">
+    <div class="wrap grid items-center gap-8 py-12 text-center lg:grid-cols-2 lg:py-24">
+      <div>
+        <h2 class="mx-auto max-w-120 text-h2">How much do you need, and what for?</h2>
+        <p class="mx-auto mt-3.5 max-w-110 text-lead text-muted">Two answers are enough for us to start comparing lenders.</p>
+      </div>
+      <div class="flex flex-col items-center">
+        <p class="text-display font-semibold whitespace-nowrap text-navy">{site.phone}</p>
+        <p class="mt-2 text-small text-muted">Same number for calls and WhatsApp</p>
+        <ContactButtons whatsapp="navy" class="mt-5 max-sm:w-full" />
+      </div>
+    </div>
+  </section>
+</Base>

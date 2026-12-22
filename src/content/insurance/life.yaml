@@ -1,0 +1,41 @@
+name: Life insurance
+order: 3
+description: Term, savings, child and pension plans in Delhi NCR. We help you decide how much cover you need and for how long.
+hero:
+  title: Protect the people who depend on you
+  text: How much cover, for how long, and who receives it. We help you decide all three.
+  photo: ../../assets/photos/young-family.jpg
+  alt: Young couple holding their small child
+cover:
+  title: Four ways to plan ahead
+  items:
+    - title: Term plan
+      text: You pay a fixed premium each year. If you die during the term, your family receives the cover amount. A basic plan pays nothing if you outlive it.
+    - title: Savings plan
+      text: Combines life cover with a payout at the end. For the same premium, the cover is smaller.
+    - title: Child plan
+      text: Sets money aside for education and can continue if a parent dies.
+    - title: Pension plan
+      text: Builds a fund now and pays you an income after you retire.
+documents:
+  title: What the insurer will ask for
+  photo: ../../assets/photos/newborn.jpg
+  alt: Parents holding their newborn baby
+  items:
+    - Age and address proof
+    - Income proof
+    - Your medical history
+    - Your nominee's name and details
+questions:
+  - q: How much cover should I take?
+    a: Start with your loans, then add what your family spends in a year, multiplied by the years they would need it. We work this out with you.
+  - q: Should I mention that I smoke?
+    a: Yes. It raises the premium, but hiding it can cost your family the claim.
+  - q: Can I change my nominee later?
+    a: Yes. Check it after a marriage or a birth in the family.
+cta:
+  style: split
+  title: Let us work out your cover
+  text: Ten minutes is usually enough to estimate how much your family would need.
+  photo: ../../assets/photos/family-floor.jpg
+  alt: Parents playing with their baby on the living room floor
