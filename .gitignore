@@ -22,9 +22,3 @@ pnpm-debug.log*
 
 # jetbrains setting folder
 .idea/
-
-# hosting
-.vercel
-
-.vercel
-.env*
