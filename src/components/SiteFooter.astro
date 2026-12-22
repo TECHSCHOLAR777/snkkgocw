@@ -38,7 +38,7 @@ const link = `${box} font-medium transition-colors duration-150 hover:border-whi
       <h2 class="text-center text-label font-medium text-amber">Reach us</h2>
       <a href={site.whatsappHref} target="_blank" rel="noopener noreferrer" class:list={[link, 'border-sun']}>WhatsApp {site.phone}</a>
       <a href={site.phoneHref} class={link}>Call {site.phone}</a>
-      <address class:list={[box, 'grow not-italic']}>{site.address[0]}<br />{site.address[1]}</address>
+      <address class:list={[box, 'grow not-italic']}>{site.address.join(' ')}</address>
       <p class={box}>{site.domain}</p>
     </div>
 

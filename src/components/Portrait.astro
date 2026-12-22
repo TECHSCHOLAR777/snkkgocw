@@ -35,7 +35,7 @@ const pct = (n: number) => `${(n * 100).toFixed(1)}%`;
     alt={`Portrait of ${person.data.name}`}
     sizes={sizes}
     eager={eager}
-    class="absolute left-1/2 h-auto max-w-none -translate-x-1/2"
+    class={`absolute left-1/2 h-auto max-w-none -translate-x-1/2 ${eager ? 'hero-rise' : ''}`}
     style={`width: ${pct(width)}; top: ${pct(top)}`}
   />
 </div>

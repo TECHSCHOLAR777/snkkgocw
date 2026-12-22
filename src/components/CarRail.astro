@@ -1,5 +1,7 @@
 ---
 // A native scroll-snap row: works by swipe, keyboard and without JavaScript.
+// On desktop the script also moves it on by itself, as in the approved prototype.
+import Icon from './Icon.astro';
 import Photo from './Photo.astro';
 import kona from '../assets/photos/rail-kona.jpg';
 import bmw from '../assets/photos/rail-bmw.jpg';
@@ -14,31 +16,37 @@ const slides = [
 
 <div class="relative" data-rail>
   <div
-    class="track flex snap-x snap-mandatory gap-4 overflow-x-auto max-lg:-mx-5 max-lg:scroll-px-5 max-lg:px-5 lg:gap-0 lg:rounded-[2rem] lg:bg-pale"
+    class="track relative flex snap-x snap-mandatory gap-4 overflow-x-auto max-lg:-mx-5 max-lg:scroll-px-5 max-lg:px-5 lg:gap-0 lg:rounded-[2rem] lg:bg-pale"
     tabindex="0"
     role="group"
     aria-label="Cars we work with"
     data-rail-track
   >
     {slides.map((slide) => (
-      <article class="flex w-[86%] shrink-0 snap-start flex-col-reverse overflow-hidden rounded-[1.25rem] bg-pale sm:w-[60%] lg:grid lg:h-110 lg:w-full lg:grid-cols-[472fr_840fr] lg:rounded-none" data-rail-slide>
-        <div class="px-5 py-5 text-center lg:self-center lg:px-14 lg:pb-14 lg:text-left">
-          <h3 class="text-h3 lg:text-h2">{slide.title}</h3>
-          <p class="mt-1.5 max-w-75 text-small text-muted max-lg:mx-auto lg:mt-3 lg:text-lead">{slide.text}</p>
+      <article class="flex w-[86%] shrink-0 snap-start flex-col-reverse rounded-[1.25rem] bg-pale max-lg:overflow-hidden sm:w-[60%] lg:grid lg:h-110 lg:w-full lg:grid-cols-[472fr_840fr] lg:rounded-none" data-rail-slide>
+        <div class="px-5 py-5 text-center lg:z-10 lg:flex lg:items-center lg:bg-pale lg:px-14 lg:pb-14 lg:text-left" data-rail-panel>
+          <div data-rail-copy>
+            <h3 class="text-h3 lg:text-h2">{slide.title}</h3>
+            <p class="mt-1.5 max-w-75 text-small text-muted max-lg:mx-auto lg:mt-3 lg:text-lead">{slide.text}</p>
+          </div>
         </div>
-        <div class="aspect-[840/440] overflow-hidden lg:aspect-auto lg:h-full">
+        <div class="aspect-[840/440] overflow-hidden lg:aspect-auto lg:h-full lg:min-w-0">
           <Photo src={slide.photo} alt={slide.alt} sizes="(min-width: 1024px) 840px, (min-width: 640px) 60vw, 86vw" />
         </div>
       </article>
     ))}
   </div>
 
-  <div class="absolute bottom-14 left-12 hidden lg:flex" data-rail-dots hidden>
+  <div class="absolute bottom-14 left-12.5 z-20 hidden items-center lg:flex" data-rail-controls hidden>
     {slides.map((slide, i) => (
-      <button type="button" class="dot flex h-11 cursor-pointer items-center px-1" aria-label={`Show ${slide.title.toLowerCase()}`} aria-current={i === 0 ? 'true' : undefined}>
+      <button type="button" class="dot flex h-11 cursor-pointer items-center px-1.5" aria-label={`Show ${slide.title.toLowerCase()}`} aria-current={i === 0 ? 'true' : undefined} data-rail-dot>
         <span></span>
       </button>
     ))}
+    <button type="button" class="ml-2 grid size-11 cursor-pointer place-items-center rounded-lg text-navy hover:bg-panel motion-reduce:hidden" aria-label="Pause the car slides" data-rail-pause>
+      <Icon name="pause" class="size-4" />
+      <Icon name="play" class="hidden size-4" />
+    </button>
   </div>
 </div>
 
@@ -49,7 +57,7 @@ const slides = [
 
   .dot span {
     display: block;
-    width: 1.5rem;
+    width: 0.75rem;
     height: 6px;
     border-radius: 3px;
     background: var(--color-sky);
@@ -57,39 +65,82 @@ const slides = [
   }
 
   .dot[aria-current] span {
-    width: 2.5rem;
+    width: 2.25rem;
     background: var(--color-sun);
   }
 </style>
 
 <script>
+  const STAY = 2400;
+  const desktop = matchMedia('(min-width: 64rem)');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+
   document.querySelectorAll<HTMLElement>('[data-rail]').forEach((rail) => {
     const track = rail.querySelector<HTMLElement>('[data-rail-track]')!;
-    const slides = [...rail.querySelectorAll<HTMLElement>('[data-rail-slide]')];
-    const dotBox = rail.querySelector<HTMLElement>('[data-rail-dots]')!;
-    const dots = [...dotBox.querySelectorAll('button')];
-    dotBox.hidden = false;
+    const controls = rail.querySelector<HTMLElement>('[data-rail-controls]')!;
+    const pause = rail.querySelector<HTMLButtonElement>('[data-rail-pause]')!;
+    const dots = [...rail.querySelectorAll<HTMLElement>('[data-rail-dot]')];
+    const panels = [...rail.querySelectorAll<HTMLElement>('[data-rail-panel]')];
+    const copies = [...rail.querySelectorAll<HTMLElement>('[data-rail-copy]')];
+    controls.hidden = false;
+
+    let current = 0;
+    let stopped = false;
+    let onScreen = false;
+    let timer = 0;
+
+    // Desktop: photos slide under a fixed text panel while the words cross-fade.
+    const draw = () => {
+      const position = track.scrollLeft / track.clientWidth;
+      panels.forEach((panel, i) => {
+        const away = position - i;
+        panel.style.transform = desktop.matches ? `translateX(${away * track.clientWidth}px)` : '';
+        copies[i].style.opacity = desktop.matches ? String(Math.max(0, 1 - Math.abs(away) * 2)) : '';
+      });
+      // The panel in view goes on top, or a later slide's empty panel would cover it.
+      const nearest = Math.min(panels.length - 1, Math.round(position));
+      panels.forEach((panel, i) => (panel.style.zIndex = i === nearest ? '11' : ''));
+      if (nearest !== current) {
+        current = nearest;
+        dots.forEach((dot, i) => (i === current ? dot.setAttribute('aria-current', 'true') : dot.removeAttribute('aria-current')));
+      }
+      schedule();
+    };
+
+    const show = (i: number) =>
+      track.scrollTo({ left: i * track.clientWidth, behavior: reduced.matches ? 'auto' : 'smooth' });
+
+    const schedule = () => {
+      clearTimeout(timer);
+      const busy = rail.matches(':hover') || rail.querySelector(':focus-visible');
+      if (stopped || busy || !onScreen || document.hidden || reduced.matches || !desktop.matches) return;
+      timer = window.setTimeout(() => show((current + 1) % panels.length), STAY);
+    };
+
+    const setStopped = (value: boolean) => {
+      stopped = value;
+      pause.setAttribute('aria-label', stopped ? 'Play the car slides' : 'Pause the car slides');
+      pause.children[0].classList.toggle('hidden', stopped);
+      pause.children[1].classList.toggle('hidden', !stopped);
+      schedule();
+    };
 
     dots.forEach((dot, i) =>
       dot.addEventListener('click', () => {
-        const smooth = !matchMedia('(prefers-reduced-motion: reduce)').matches;
-        track.scrollTo({ left: slides[i].offsetLeft - slides[0].offsetLeft, behavior: smooth ? 'smooth' : 'auto' });
+        setStopped(true);
+        show(i);
       }),
     );
+    pause.addEventListener('click', () => setStopped(!stopped));
 
-    const watcher = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (!entry.isIntersecting) continue;
-          const current = slides.indexOf(entry.target as HTMLElement);
-          dots.forEach((dot, i) => {
-            if (i === current) dot.setAttribute('aria-current', 'true');
-            else dot.removeAttribute('aria-current');
-          });
-        }
-      },
-      { root: track, threshold: 0.6 },
-    );
-    slides.forEach((slide) => watcher.observe(slide));
+    track.addEventListener('scroll', draw, { passive: true });
+    for (const event of ['mouseenter', 'mouseleave', 'focusin', 'focusout']) rail.addEventListener(event, () => setTimeout(schedule));
+    document.addEventListener('visibilitychange', schedule);
+    window.addEventListener('resize', draw);
+    new IntersectionObserver(([entry]) => {
+      onScreen = entry.isIntersecting;
+      schedule();
+    }, { threshold: 0.5 }).observe(rail);
+    draw();
   });
 </script>

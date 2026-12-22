@@ -26,6 +26,6 @@ const { photo, alt, wide = false, strong = false } = Astro.props;
       wide ? 'aspect-[624/420]' : 'aspect-[624/500]',
     ]}
   >
-    <Photo src={photo} alt={alt} sizes="(min-width: 1440px) 624px, (min-width: 1024px) 45vw, 92vw" eager />
+    <Photo src={photo} alt={alt} sizes="(min-width: 1440px) 624px, (min-width: 1024px) 45vw, 92vw" eager class="hero-settle size-full object-cover" />
   </div>
 </div>

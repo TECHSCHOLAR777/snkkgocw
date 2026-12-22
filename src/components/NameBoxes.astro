@@ -1,7 +1,10 @@
 ---
+import { Image } from 'astro:assets';
+import type { Partner } from '../lib/site';
+
 interface Props {
   title: string;
-  names: string[];
+  names: Partner[];
 }
 const { title, names } = Astro.props;
 ---
@@ -9,9 +12,9 @@ const { title, names } = Astro.props;
 <div>
   <h2 class="text-center text-label font-medium tracking-normal text-muted">{title}</h2>
   <ul class="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
-    {names.map((name) => (
-      <li class="flex min-h-21 items-center justify-center rounded-[0.875rem] bg-white px-2 text-center text-[1.1875rem] text-navy shadow-card xl:text-[1.25rem]">
-        {name}
+    {names.map(({ name, logo }) => (
+      <li class="flex min-h-24 items-center justify-center rounded-[0.875rem] bg-white px-2 text-center text-[1.1875rem] text-navy shadow-card xl:text-[1.25rem]">
+        {logo ? <Image src={logo} alt={name} height={64} densities={[1, 2]} class="h-auto max-h-16 w-auto max-w-[80%]" /> : name}
       </li>
     ))}
   </ul>

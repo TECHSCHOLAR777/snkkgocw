@@ -103,6 +103,27 @@
   background: linear-gradient(135deg, #ffe0bd, #fbcbdc);
 }
 
+/* Hero photos settle into place once on load, as in the approved prototype. */
+@utility hero-settle {
+  animation: hero-settle 1.4s 0.25s ease-out backwards;
+}
+
+@utility hero-rise {
+  animation: hero-rise 1.4s 0.25s ease-out backwards;
+}
+
+@keyframes hero-settle {
+  from {
+    scale: 1.06;
+  }
+}
+
+@keyframes hero-rise {
+  from {
+    margin-top: 14px;
+  }
+}
+
 /* Soft dissolve between pages, as in the approved prototype. */
 @view-transition {
   navigation: auto;
