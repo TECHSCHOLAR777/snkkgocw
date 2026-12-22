@@ -12,16 +12,43 @@
     min-height: 100svh;
     display: grid;
     place-items: center;
+    overflow: hidden;
     background: #000;
     color: #fff;
-    font-family: Poppins, "Segoe UI", system-ui, sans-serif;
+    font-family: Georgia, "Times New Roman", serif;
   }
   h1 {
+    position: relative;
     margin: 0;
     padding: 0 24px;
-    font-size: clamp(2.25rem, 7vw, 5rem);
-    font-weight: 600;
+    font-size: clamp(2.75rem, 10vw, 8rem);
+    font-weight: 400;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
     text-align: center;
+    white-space: nowrap;
+    isolation: isolate;
+  }
+  /* metallic silver shadow, offset behind the words */
+  h1::before {
+    content: "Coming soon" / "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    transform: translate(0.022em, 0.03em);
+    color: transparent;
+    background: linear-gradient(100deg, #6a6f77, #a9aeb6 22%, #5f646c 42%, #b4b9c0 60%, #656a72 78%, #9a9fa7);
+    -webkit-background-clip: text;
+    background-clip: text;
+    filter: blur(0.006em) drop-shadow(0 0.05em 0.22em rgba(196, 202, 211, 0.55));
+  }
+  /* soft silver light behind everything */
+  h1::after {
+    content: "";
+    position: absolute;
+    inset: -60% -8%;
+    z-index: -2;
+    background: radial-gradient(closest-side, rgba(190, 196, 205, 0.2), rgba(190, 196, 205, 0.07) 55%, transparent);
   }
 </style>
 </head>
